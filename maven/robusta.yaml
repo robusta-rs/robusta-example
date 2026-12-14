@@ -1,0 +1,9 @@
+format:
+  line-width: 100
+  indent-width: 4
+
+lint:
+  rules:
+    modifier-order: deny
+    redundant-semicolons: deny
+    uppercase-long-suffix: deny
