@@ -7,10 +7,10 @@ for formatting and linting.
 | --- | --- | --- |
 | [`gradle-kotlin`](gradle-kotlin/) | Gradle with Kotlin DSL | Ready |
 | [`gradle-groovy`](gradle-groovy/) | Gradle with Groovy DSL | Ready |
-| [`maven`](maven/) | Maven | Planned |
+| [`maven`](maven/) | Maven | Ready |
 
-Each Gradle directory is a self-contained project with its own wrapper, build files, Java source,
-and `robusta.yaml` configuration.
+Each directory is a self-contained project with its own wrapper, build files, Java source, and
+`robusta.yaml` configuration.
 
 ## Try an example
 
@@ -26,8 +26,19 @@ Use `gradle-groovy` instead to try the Groovy DSL. The application prints `Hello
 `robustaCheck` verifies its formatting and configured lint rules. Run `./gradlew robustaCheckFix`
 to apply formatting and safe lint fixes.
 
+Or run the Maven project from its directory:
+
+```shell
+cd maven
+./mvnw compile exec:java
+./mvnw robusta:check
+```
+
+`robusta:check` verifies the same formatting and lint rules, and `./mvnw robusta:check-fix`
+applies formatting and safe lint fixes.
+
 The Robusta integration is intentionally small. Its relevant files are:
 
-- `build.gradle.kts` or `build.gradle`, which applies the `rs.robusta` plugin.
+- `build.gradle.kts`, `build.gradle` or `pom.xml`, which applies the Robusta plugin.
 - `robusta.yaml`, which configures formatting and lint rules.
 - `src/main/java/com/example/App.java`, which provides source for Robusta to check.
