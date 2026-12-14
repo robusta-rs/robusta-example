@@ -36,7 +36,7 @@ jobs:
 
       - name: Check formatting and lint
         working-directory: ${{ matrix.project }}
-        run: ./gradlew --no-daemon robustaRun --args="check --reporter github ."
+        run: ./gradlew --no-daemon robustaCheck
 
   maven:
     name: maven
@@ -59,4 +59,4 @@ jobs:
 
       - name: Check formatting and lint
         working-directory: maven
-        run: ./mvnw --batch-mode robusta:check -Drobusta.args="--reporter github"
+        run: ./mvnw --batch-mode robusta:check
