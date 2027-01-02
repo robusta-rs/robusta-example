@@ -1,6 +1,6 @@
 plugins {
     application
-    id("rs.robusta") version "0.3.0"
+    id("rs.robusta") version "0.4.0"
 }
 
 group = "com.example"
